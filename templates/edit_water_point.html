@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Edit Water Point | MajiLink{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h3 class="mb-3">Edit Water Point</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% bootstrap_form form %}
+
+                    <button type="submit" class="btn btn-success">
+                        Update Water Point
+                    </button>
+
+                    <a href="{% url 'water_points' %}"
+                       class="btn btn-secondary">Cancel</a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

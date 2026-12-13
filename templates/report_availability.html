@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Report Availability | MajiLink{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h3>Report Water Availability</h3>
+                <p class="text-muted">
+                    Help your community know which water sources are available.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% bootstrap_form form %}
+
+                    <button type="submit" class="btn btn-success">
+                        Submit Report
+                    </button>
+
+                    <a href="{% url 'water_points' %}"
+                       class="btn btn-secondary">Cancel</a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

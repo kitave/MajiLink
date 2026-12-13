@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Update Maintenance Status | MajiLink{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3>Update Maintenance Request</h3>
+
+                <p><strong>Water Point:</strong> {{ issue.water_point.name }}</p>
+                <p><strong>Issue:</strong> {{ issue.get_issue_type_display }}</p>
+                <p><strong>Description:</strong> {{ issue.description }}</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+
+                    <button type="submit" class="btn btn-success">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'maintenance_requests' %}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Operator Dashboard | MajiLink{% endblock %}
+
+{% block content %}
+
+<h2>Welcome, {{ request.user.first_name }}</h2>
+<p class="text-muted">Manage your community water services.</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Manage Water Points</h5>
+                <p>Add and manage registered water sources.</p>
+                <a href="{% url 'water_points' %}" class="btn btn-primary">Manage Water Points</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Maintenance Requests</h5>
+                <p>Review reported issues and update their status.</p>
+                <a href="{% url 'maintenance_requests' %}" class="btn btn-primary">View Requests</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

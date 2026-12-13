@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Resident Dashboard | MajiLink{% endblock %}
+
+{% block content %}
+
+<h2>Welcome, {{ request.user.first_name }}</h2>
+<p class="text-muted">Your community water information at a glance.</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Water Points</h5>
+                <p>Explore registered water points in your area.</p>
+                <a href="{% url 'water_points' %}" class="btn btn-primary">View Water Points</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Before You Walk</h5>
+                <p>Check the latest water availability information.</p>
+                <a href="{% url 'check_availability' %}" class="btn btn-primary">Check Availability</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5 class="card-title">Report Availability</h5>
+            <p class="card-text">
+                Update the community on whether a water point
+                has water, limited supply or no water.
+            </p>
+            <a href="{% url 'report_availability' %}"
+               class="btn btn-primary">
+                Report Availability
+            </a>
+        </div>
+    </div>
+</div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Report an Issue</h5>
+                <p>Report shortages, leaks or damaged equipment.</p>
+                <a href="{% url 'report_issue' %}" class="btn btn-primary">Report Issue</a>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{% endblock %}
