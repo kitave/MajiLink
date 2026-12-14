@@ -5,27 +5,54 @@
 {% block title %}Report an Issue | MajiLink{% endblock %}
 
 {% block content %}
+
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h3>Report a Water Point Issue</h3>
-                <p class="text-muted">
-                    Report problems affecting your community's water supply.
-                </p>
+    <div class="col-md-7 col-lg-6">
+
+        <div class="text-center mb-4">
+            <i class="bi bi-exclamation-triangle-fill text-primary"
+               style="font-size: 48px;"></i>
+
+            <h3 class="fw-bold mt-2">Report a Water Point Issue</h3>
+
+            <p class="text-muted">
+                Help identify problems affecting your community's water supply.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="alert alert-info small">
+                    <i class="bi bi-info-circle-fill"></i>
+                    Your report will help water point operators identify
+                    and address problems.
+                </div>
 
                 <form method="POST">
                     {% csrf_token %}
+
                     {% bootstrap_form form %}
 
-                    <button type="submit" class="btn btn-success">
-                        Submit Issue
-                    </button>
-                    <a href="{% url 'resident_dashboard' %}"
-                       class="btn btn-secondary">Cancel</a>
+                    <div class="d-flex gap-2 mt-4">
+
+                        <button type="submit" class="btn btn-primary flex-fill">
+                            <i class="bi bi-send-fill"></i>
+                            Submit Issue
+                        </button>
+
+                        <a href="{% url 'resident_dashboard' %}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
                 </form>
+
             </div>
         </div>
+
     </div>
 </div>
+
 {% endblock %}

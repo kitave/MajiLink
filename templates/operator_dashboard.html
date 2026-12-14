@@ -1,33 +1,101 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Operator Dashboard | MajiLink{% endblock %}
 
 {% block content %}
 
-<h2>Welcome, {{ request.user.first_name }}</h2>
-<p class="text-muted">Manage your community water services.</p>
+<!-- Welcome Banner -->
+<div class="p-4 p-md-5 mb-4 rounded-4 text-white"
+     style="background: linear-gradient(120deg, #082f57, #0284c7);">
 
-<div class="row mt-4">
+    <h2 class="fw-bold">
+        Welcome, {{ request.user.first_name }}!
+    </h2>
 
-    <div class="col-md-6 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Manage Water Points</h5>
-                <p>Add and manage registered water sources.</p>
-                <a href="{% url 'water_points' %}" class="btn btn-primary">Manage Water Points</a>
+    <p class="mb-0 fs-5">
+        <i class="bi bi-droplet-fill"></i>
+        Keeping community water services running.
+    </p>
+
+    <small class="text-white-50">
+        Manage water points and respond to community needs.
+    </small>
+</div>
+
+<!-- Section Heading -->
+<div class="mb-4">
+    <h4 class="fw-bold">Operator Dashboard</h4>
+    <p class="text-muted">Manage your community water services.</p>
+</div>
+
+<div class="row g-4">
+
+    <!-- Manage Water Points -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body p-4">
+
+                <div class="mb-3 text-primary fs-1">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <h5 class="fw-bold">Manage Water Points</h5>
+
+                <p class="text-muted">
+                    Add, edit and manage registered community water sources.
+                </p>
+
+                <a href="{% url 'water_points' %}"
+                   class="btn btn-primary mt-2">
+                    Manage Water Points
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
     </div>
 
-    <div class="col-md-6 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Maintenance Requests</h5>
-                <p>Review reported issues and update their status.</p>
-                <a href="{% url 'maintenance_requests' %}" class="btn btn-primary">View Requests</a>
+    <!-- Maintenance Requests -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body p-4">
+
+                <div class="mb-3 text-danger fs-1">
+                    <i class="bi bi-tools"></i>
+                </div>
+
+                <h5 class="fw-bold">Maintenance Requests</h5>
+
+                <p class="text-muted">
+                    Review reported issues and update their status.
+                </p>
+
+                <a href="{% url 'maintenance_requests' %}"
+                   class="btn btn-danger mt-2">
+                    View Requests
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
     </div>
+
+</div>
+
+<!-- Bottom Message -->
+<div class="mt-5 p-4 rounded-4"
+     style="background-color: #e0f2fe;">
+
+    <h5 class="fw-bold text-primary">
+        <i class="bi bi-shield-check"></i>
+        Responsible Water Management
+    </h5>
+
+    <p class="mb-0 text-dark">
+        Your work helps ensure that community water points
+        remain accessible, reliable and properly maintained.
+    </p>
 
 </div>
 

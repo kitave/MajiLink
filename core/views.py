@@ -267,3 +267,14 @@ class MaintenanceRequestListAPIView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@login_required
+def my_reported_issues(request):
+    issues = MaintenanceRequest.objects.filter(
+        reported_by=request.user
+    ).select_related('water_point').order_by('-created_at')
+
+    return render(request, 'my_reported_issues.html', {
+        'issues': issues
+    })

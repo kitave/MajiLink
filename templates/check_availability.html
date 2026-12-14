@@ -1,68 +1,155 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Check Availability | MajiLink{% endblock %}
+{% block title %}Before You Walk | MajiLink{% endblock %}
 
 {% block content %}
 
-<h2>Before You Walk</h2>
-<p class="text-muted">
-    Check the latest reported water availability before visiting a water point.
-</p>
+<!-- Page Header -->
+<div class="p-4 p-md-5 mb-4 rounded-4 text-white"
+     style="background: linear-gradient(120deg, #082f57, #0284c7);">
 
-<div class="row mt-4">
+    <h2 class="fw-bold">
+        <i class="bi bi-person-walking"></i>
+        Before You Walk
+    </h2>
+
+    <p class="mb-0">
+        Know before you go. Check the latest reported water availability
+        before visiting a water point.
+    </p>
+
+</div>
+
+<!-- Information -->
+<div class="d-flex align-items-center mb-4">
+    <i class="bi bi-info-circle-fill text-primary fs-4 me-2"></i>
+    <p class="text-muted mb-0">
+        Availability information is based on community reports.
+    </p>
+</div>
+
+<!-- Water Point Cards -->
+<div class="row g-4">
 
     {% for point in points %}
 
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
+    <div class="col-md-6 col-lg-4">
 
-                    <h5>{{ point.name }}</h5>
-                    <p class="text-muted">{{ point.location }}</p>
+        <div class="card h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex align-items-start justify-content-between mb-3">
+
+                    <div class="text-primary fs-2">
+                        <i class="bi bi-droplet-fill"></i>
+                    </div>
 
                     {% if point.latest_report %}
 
                         {% if point.latest_report.status == 'available' %}
-                            <span class="badge bg-success">Available</span>
+                            <span class="badge bg-success rounded-pill px-3 py-2">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Available
+                            </span>
 
                         {% elif point.latest_report.status == 'unavailable' %}
-                            <span class="badge bg-danger">Unavailable</span>
+                            <span class="badge bg-danger rounded-pill px-3 py-2">
+                                <i class="bi bi-x-circle-fill"></i>
+                                Unavailable
+                            </span>
 
                         {% else %}
-                            <span class="badge bg-warning text-dark">
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+                                <i class="bi bi-exclamation-circle-fill"></i>
                                 Limited Supply
                             </span>
                         {% endif %}
 
-                        <p class="mt-3">
-                            <strong>Last updated:</strong>
-                            {{ point.latest_report.created_at|date:"d M Y, H:i" }}
-                        </p>
-
-                        {% if point.latest_report.notes %}
-                            <p>{{ point.latest_report.notes }}</p>
-                        {% endif %}
-
                     {% else %}
 
-                        <span class="badge bg-secondary">
-                            No reports yet
+                        <span class="badge bg-secondary rounded-pill px-3 py-2">
+                            No Reports
                         </span>
 
                     {% endif %}
 
                 </div>
+
+                <h5 class="fw-bold">{{ point.name }}</h5>
+
+                <p class="text-muted mb-3">
+                    <i class="bi bi-geo-alt-fill text-primary"></i>
+                    {{ point.location }}
+                </p>
+
+                <hr>
+
+                {% if point.latest_report %}
+
+                    <p class="small text-muted mb-2">
+                        <i class="bi bi-clock"></i>
+                        Last reported
+                    </p>
+
+                    <p class="fw-semibold">
+                        {{ point.latest_report.created_at|date:"d M Y, H:i" }}
+                    </p>
+
+                    {% if point.latest_report.notes %}
+                        <div class="p-3 rounded-3"
+                             style="background-color: #f3f7fb;">
+                            <small class="text-muted">Report notes</small>
+                            <p class="mb-0">{{ point.latest_report.notes }}</p>
+                        </div>
+                    {% endif %}
+
+                {% else %}
+
+                    <p class="text-muted small mb-0">
+                        No availability information has been submitted yet.
+                    </p>
+
+                {% endif %}
+
             </div>
+
         </div>
+
+    </div>
 
     {% empty %}
 
-        <div class="alert alert-info">
-            No registered water points yet.
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center p-5">
+                <i class="bi bi-droplet text-primary fs-1"></i>
+                <h5 class="mt-3">No Water Points Yet</h5>
+                <p class="text-muted mb-0">
+                    Registered water points will appear here.
+                </p>
+            </div>
         </div>
+    </div>
 
     {% endfor %}
+
+</div>
+
+<!-- Reminder -->
+<div class="mt-5 p-4 rounded-4"
+     style="background-color: #e0f2fe;">
+
+    <h5 class="fw-bold text-primary">
+        <i class="bi bi-lightbulb-fill"></i>
+        A Helpful Reminder
+    </h5>
+
+    <p class="mb-0">
+        Water availability can change. Always consider the time
+        of the latest report before making your journey.
+    </p>
 
 </div>
 

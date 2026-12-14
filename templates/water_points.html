@@ -5,54 +5,107 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2>Community Water Points</h2>
-        <p class="text-muted">Explore available water sources in your community.</p>
-    </div>
+<!-- Header -->
+<div class="p-4 p-md-5 mb-4 rounded-4 text-white"
+     style="background: linear-gradient(120deg, #082f57, #0284c7);">
 
-    {% if request.user.profile.role == 'operator' %}
-        <a href="{% url 'add_water_point' %}" class="btn btn-primary">
-            + Add Water Point
-        </a>
-    {% endif %}
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-geo-alt-fill"></i>
+                Community Water Points
+            </h2>
+
+            <p class="mb-0">
+                Explore registered water sources in your community.
+            </p>
+        </div>
+
+        {% if request.user.profile.role == 'operator' %}
+            <a href="{% url 'add_water_point' %}"
+               class="btn btn-light text-primary fw-semibold">
+                <i class="bi bi-plus-circle-fill"></i>
+                Add Water Point
+            </a>
+        {% endif %}
+
+    </div>
 </div>
 
-<div class="row">
+<!-- Water Point Listings -->
+<div class="row g-4">
 
     {% for point in points %}
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">{{ point.name }}</h5>
 
-                    <p class="text-muted mb-2">{{ point.location }}</p>
+    <div class="col-md-6 col-lg-4">
 
-                    <p>{{ point.description|default:"No description available." }}</p>
+        <div class="card h-100">
 
-                    <span class="badge bg-info text-dark">
-                        {{ point.get_water_point_type_display }}
-                    </span>
+            <div class="card-body p-4">
 
-                    {% if request.user.profile.role == 'operator' %}
-                        <div class="mt-3">
-                            <a href="{% url 'edit_water_point' point.id %}"
-                               class="btn btn-sm btn-warning">Edit</a>
-
-                            <a href="{% url 'delete_water_point' point.id %}"
-                               class="btn btn-sm btn-danger">Delete</a>
-                        </div>
-                    {% endif %}
+                <div class="text-primary fs-1 mb-3">
+                    <i class="bi bi-droplet-fill"></i>
                 </div>
+
+                <h5 class="fw-bold">{{ point.name }}</h5>
+
+                <p class="text-muted mb-3">
+                    <i class="bi bi-geo-alt-fill text-primary"></i>
+                    {{ point.location }}
+                </p>
+
+                <p>
+                    {{ point.description|default:"No description available." }}
+                </p>
+
+                <span class="badge rounded-pill bg-info text-dark px-3 py-2">
+                    <i class="bi bi-water"></i>
+                    {{ point.get_water_point_type_display }}
+                </span>
+
+                {% if request.user.profile.role == 'operator' %}
+
+                <hr>
+
+                <div class="d-flex gap-2 mt-3">
+
+                    <a href="{% url 'edit_water_point' point.id %}"
+                       class="btn btn-warning btn-sm flex-fill">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit
+                    </a>
+
+                    <a href="{% url 'delete_water_point' point.id %}"
+                       class="btn btn-danger btn-sm flex-fill">
+                        <i class="bi bi-trash"></i>
+                        Delete
+                    </a>
+
+                </div>
+
+                {% endif %}
+
             </div>
+
         </div>
+
+    </div>
 
     {% empty %}
-        <div class="col-12">
-            <div class="alert alert-info">
-                No water points have been registered yet.
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center p-5">
+                <i class="bi bi-droplet text-primary fs-1"></i>
+                <h5 class="mt-3">No Water Points Found</h5>
+                <p class="text-muted mb-0">
+                    Registered water points will appear here.
+                </p>
             </div>
         </div>
+    </div>
+
     {% endfor %}
 
 </div>

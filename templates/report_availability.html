@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load django_bootstrap5 %}
 
@@ -6,30 +7,51 @@
 {% block content %}
 
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
+    <div class="col-md-7 col-lg-6">
 
-                <h3>Report Water Availability</h3>
-                <p class="text-muted">
-                    Help your community know which water sources are available.
-                </p>
+        <div class="text-center mb-4">
+            <i class="bi bi-droplet-half text-primary"
+               style="font-size: 48px;"></i>
+
+            <h3 class="fw-bold mt-2">Report Water Availability</h3>
+
+            <p class="text-muted">
+                Help your community know which water sources are available.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="alert alert-info small">
+                    <i class="bi bi-info-circle-fill"></i>
+                    Your report helps residents make informed decisions
+                    before travelling to collect water.
+                </div>
 
                 <form method="POST">
                     {% csrf_token %}
 
                     {% bootstrap_form form %}
 
-                    <button type="submit" class="btn btn-success">
-                        Submit Report
-                    </button>
+                    <div class="d-flex gap-2 mt-4">
 
-                    <a href="{% url 'water_points' %}"
-                       class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary flex-fill">
+                            <i class="bi bi-send-fill"></i>
+                            Submit Report
+                        </button>
+
+                        <a href="{% url 'water_points' %}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
                 </form>
 
             </div>
         </div>
+
     </div>
 </div>
 

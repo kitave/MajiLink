@@ -1,61 +1,167 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Resident Dashboard | MajiLink{% endblock %}
 
 {% block content %}
 
-<h2>Welcome, {{ request.user.first_name }}</h2>
-<p class="text-muted">Your community water information at a glance.</p>
+<!-- Welcome Banner -->
+<div class="p-4 p-md-5 mb-4 rounded-4 text-white"
+     style="background: linear-gradient(120deg, #082f57, #0284c7);">
 
-<div class="row mt-4">
+    <h2 class="fw-bold">
+        Welcome, {{ request.user.first_name }}!
+    </h2>
 
-    <div class="col-md-4 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Water Points</h5>
-                <p>Explore registered water points in your area.</p>
-                <a href="{% url 'water_points' %}" class="btn btn-primary">View Water Points</a>
-            </div>
-        </div>
-    </div>
+    <p class="mb-0 fs-5">
+        <i class="bi bi-droplet-fill"></i>
+        Together for reliable and accessible water.
+    </p>
 
-    <div class="col-md-4 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Before You Walk</h5>
-                <p>Check the latest water availability information.</p>
-                <a href="{% url 'check_availability' %}" class="btn btn-primary">Check Availability</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4 mb-4">
-    <div class="card shadow-sm h-100">
-        <div class="card-body">
-            <h5 class="card-title">Report Availability</h5>
-            <p class="card-text">
-                Update the community on whether a water point
-                has water, limited supply or no water.
-            </p>
-            <a href="{% url 'report_availability' %}"
-               class="btn btn-primary">
-                Report Availability
-            </a>
-        </div>
-    </div>
+    <small class="text-white-50">
+        Your community water information at a glance.
+    </small>
 </div>
 
-    <div class="col-md-4 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Report an Issue</h5>
-                <p>Report shortages, leaks or damaged equipment.</p>
-                <a href="{% url 'report_issue' %}" class="btn btn-primary">Report Issue</a>
+<!-- Section Heading -->
+<div class="mb-4">
+    <h4 class="fw-bold">Your Dashboard</h4>
+    <p class="text-muted">What would you like to do today?</p>
+</div>
+
+<!-- Dashboard Cards -->
+<div class="row g-4">
+
+    <!-- Water Points -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="mb-3 text-primary fs-1">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <h5 class="fw-bold">Water Points</h5>
+
+                <p class="text-muted">
+                    Explore registered water points in your area.
+                </p>
+
+                <a href="{% url 'water_points' %}"
+                   class="btn btn-primary w-100 mt-2">
+                    View Water Points
+                    <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
         </div>
     </div>
 
+    <!-- Before You Walk -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="mb-3 text-success fs-1">
+                    <i class="bi bi-person-walking"></i>
+                </div>
 
+                <h5 class="fw-bold">Before You Walk</h5>
+
+                <p class="text-muted">
+                    Check the latest water availability information.
+                </p>
+
+                <a href="{% url 'check_availability' %}"
+                   class="btn btn-success w-100 mt-2">
+                    Check Availability
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Availability -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="mb-3 text-info fs-1">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+
+                <h5 class="fw-bold">Report Availability</h5>
+
+                <p class="text-muted">
+                    Update the community on water point status.
+                </p>
+
+                <a href="{% url 'report_availability' %}"
+                   class="btn btn-info text-white w-100 mt-2">
+                    Report Availability
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Issue -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="mb-3 text-danger fs-1">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+
+                <h5 class="fw-bold">Report an Issue</h5>
+
+                <p class="text-muted">
+                    Report shortages, leaks or damaged equipment.
+                </p>
+
+                <a href="{% url 'report_issue' %}"
+                   class="btn btn-danger w-100 mt-2">
+                    Report Issue
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track My Issues -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="mb-3 text-primary fs-1">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                </div>
+
+                <h5 class="fw-bold">Track My Issues</h5>
+
+                <p class="text-muted">
+                    Check the progress of issues you have reported.
+                </p>
+
+                <a href="{% url 'my_reported_issues' %}"
+                   class="btn btn-primary w-100 mt-2">
+                    View My Reports
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bottom Message -->
+<div class="mt-5 p-4 rounded-4"
+     style="background-color: #e0f2fe;">
+
+    <h5 class="fw-bold text-primary">
+        <i class="bi bi-heart-fill"></i>
+        Every Drop Matters
+    </h5>
+
+    <p class="mb-0 text-dark">
+        Help your community access reliable water information
+        by sharing updates and reporting issues.
+    </p>
 </div>
 
 {% endblock %}

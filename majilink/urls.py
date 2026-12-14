@@ -44,4 +44,5 @@ urlpatterns = [
 
     path('api/maintenance'
          '', views.MaintenanceRequestListAPIView.as_view(), name='api_maintenance'),
+    path('my-reported-issues', views.my_reported_issues, name='my_reported_issues'),
     ]
